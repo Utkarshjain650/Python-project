@@ -1,0 +1,58 @@
+# Node class to represent file/folder
+class Node:
+def __init__(self, name, is_file=False):
+self.name = name
+self.is_file = is_file
+self.children = []
+
+# Directory Tree class
+class FileSystem:
+def __init__(self):
+self.root = Node("root")
+
+# Add file/folder
+def add(self, path, name, is_file=False):
+current = self.root
+for folder in path:
+found = False
+for child in current.children:
+if child.name == folder and not child.is_file:
+current = child
+found = True
+break
+if not found:
+print(f"Path {'/'.join(path)} not found!")
+return
+
+new_node = Node(name, is_file)
+current.children.append(new_node)
+
+# Display directory structure
+def display(self, node=None, level=0):
+if node is None:
+node = self.root
+
+print(" " * level + ("📄 " if node.is_file else "📁 ") + node.name)
+for child in node.children:
+self.display(child, level + 1)
+
+# -------------------------------
+# Testing the system
+fs = FileSystem()
+
+# Add folders
+fs.add([], "Documents")
+fs.add([], "Pictures")
+
+# Add subfolders
+fs.add(["Documents"], "College")
+fs.add(["Documents"], "Personal")
+
+# Add files
+fs.add(["Documents", "College"], "notes.txt", True)
+fs.add(["Documents", "College"], "assignment.pdf", True)
+fs.add(["Pictures"], "photo1.jpg", True)
+
+# Display structure
+print("\nDirectory Structure:\n")
+fs.display()
